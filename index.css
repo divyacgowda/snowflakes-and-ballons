@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,300..600;1,300..600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  background-color: #030712; /* Dark luxury base */
+  color: #f3f4f6;
+}
+
+/* Luxury animated background mesh gradients */
+@keyframes meshFloatOne {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0.8; }
+  33% { transform: translate(70px, -80px) scale(1.25); opacity: 1; }
+  66% { transform: translate(-50px, 50px) scale(0.85); opacity: 0.7; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 0.8; }
+}
+
+@keyframes meshFloatTwo {
+  0% { transform: translate(0px, 0px) scale(1.15); opacity: 0.75; }
+  50% { transform: translate(-90px, 70px) scale(0.8); opacity: 1; }
+  100% { transform: translate(0px, 0px) scale(1.15); opacity: 0.75; }
+}
+
+.bg-mesh-glow-1 {
+  animation: meshFloatOne 16s infinite ease-in-out;
+}
+
+.bg-mesh-glow-2 {
+  animation: meshFloatTwo 14s infinite ease-in-out;
+}
+
+/* Snowflake movement with elegant horizontal weaving and physics-based float */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-8vh) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  92% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  100% {
+    transform: translateY(108vh) rotate(var(--rot, 360deg)) translateX(var(--sway, 35px));
+    opacity: 0;
+  }
+}
+
+/* Balloon float upwards with side-to-side sway */
+@keyframes balloonrise {
+  0% {
+    transform: translateY(108vh) rotate(var(--angle, 6deg)) translateX(0px);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--max-opacity, 0.9);
+  }
+  92% {
+    opacity: var(--max-opacity, 0.9);
+  }
+  100% {
+    transform: translateY(-12vh) rotate(calc(var(--angle, 6deg) * -1.5)) translateX(var(--sway, -25px));
+    opacity: 0;
+  }
+}
+
+.animate-snow-particle {
+  animation: snowfall var(--duration, 4s) linear var(--delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-balloon-particle {
+  animation: balloonrise var(--duration, 5s) cubic-bezier(0.2, 0.8, 0.3, 1) var(--delay, 0s) forwards;
+  will-change: transform, opacity;
+}
+
+/* Glassmorphism glass card styling with satin metallic gradient borders */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Glow lines */
+.glow-accent-cyan {
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+}
+
+.glow-accent-rose {
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.15);
+}
+
+/* Precision grid alignment lines */
+.tech-grid-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Background mesh static mode override using play-state for perfect freeze */
+.mesh-static .bg-mesh-glow-1,
+.mesh-static .bg-mesh-glow-2 {
+  animation-play-state: paused !important;
+}
+
+/* Premium micro-interactions animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.25; filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.4)); }
+  50% { opacity: 0.6; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95)); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.animate-float-bob {
+  animation: floatBob 3s infinite ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s infinite linear;
+}
+
+/* Scrollbar styling for code logs */
+.custom-terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-terminal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-terminal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+.custom-terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+
